@@ -1,0 +1,12 @@
+[workspace]
+name = "lms"
+label = "Library Management System"
+version = "0.0.1-beta"
+description = "For managing books in a room"
+long_description = """
+This is a long description.
+"""
+
+[[addons]]
+name = "school"
+path = "./school"
