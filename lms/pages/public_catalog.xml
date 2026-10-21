@@ -1,0 +1,12 @@
+<page route="/learn" title="Courses" public="true" icon="library" sort="3">
+  <view type="list" source="public_courses" page_size="12" open="/learn/c/{id}">
+    <search fields="title,summary,tags"/>
+    <columns>
+      <column field="title" label="Course"/>
+      <column field="category" label="Category"/>
+      <column field="lessons" label="Lessons"/>
+      <column field="rating" label="Rating"/>
+    </columns>
+    <empty title="No courses yet" description="Published courses show here."/>
+  </view>
+</page>

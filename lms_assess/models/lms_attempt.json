@@ -1,0 +1,160 @@
+{
+  "model_id": "mdl_x8mop12293",
+  "name": "lms_attempt",
+  "label": "Attempt",
+  "plural_label": "Attempts",
+  "icon": "pencil-line",
+  "title_field": "quiz",
+  "fields": [
+    {
+      "id": "fld_pu11041hrx",
+      "name": "quiz",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_0yh6qygmyo",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_awe8yuzy7s",
+      "name": "lesson",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_73il5jj3ul",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    },
+    {
+      "id": "fld_hybmpyu6v9",
+      "name": "number",
+      "type": "int",
+      "default": 1
+    },
+    {
+      "id": "fld_7kw2fom0tj",
+      "name": "started_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_qngwuuypc8",
+      "name": "due_at",
+      "type": "datetime",
+      "help": "Empty when the quiz has no time limit"
+    },
+    {
+      "id": "fld_c172vtoj90",
+      "name": "submitted_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_v6u2yvyi96",
+      "name": "status",
+      "type": "select",
+      "default": "running",
+      "options": [
+        {
+          "id": "opt_m8022bdg7w",
+          "value": "running"
+        },
+        {
+          "id": "opt_rtnl1dkxmw",
+          "value": "needs_marking"
+        },
+        {
+          "id": "opt_byub2ppimw",
+          "value": "graded"
+        }
+      ],
+      "index": "plain"
+    },
+    {
+      "id": "fld_c2abs37ku9",
+      "name": "score",
+      "type": "float",
+      "default": 0
+    },
+    {
+      "id": "fld_c7mixqss6p",
+      "name": "out_of",
+      "type": "float",
+      "default": 0
+    },
+    {
+      "id": "fld_pb6m7adt6h",
+      "name": "percent",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_gdl5fuwdzs",
+      "name": "passed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "fld_z3r5mp8tjn",
+      "name": "violations",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_dv0oxup0cp",
+      "name": "pass_percent",
+      "type": "int",
+      "default": 50,
+      "help": "The pass mark as it was when the attempt started"
+    },
+    {
+      "id": "fld_jcb287o5hf",
+      "name": "show_answers",
+      "type": "select",
+      "default": "never",
+      "options": [
+        {
+          "id": "opt_8hsh2h5ojq",
+          "value": "never"
+        },
+        {
+          "id": "opt_fkgs4tpjem",
+          "value": "after_pass"
+        },
+        {
+          "id": "opt_9b9majchou",
+          "value": "after_last"
+        }
+      ]
+    },
+    {
+      "id": "fld_tlay9337mn",
+      "name": "last_attempt",
+      "type": "bool",
+      "default": false,
+      "help": "No attempt is left after this one"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_whbdmolxpo",
+      "fields": [
+        "quiz",
+        "user",
+        "number"
+      ],
+      "unique": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "model_id": "mdl_c8hwhlyhns",
+  "name": "lms_violation",
+  "label": "Violation",
+  "plural_label": "Violations",
+  "icon": "triangle-alert",
+  "title_field": "kind",
+  "fields": [
+    {
+      "id": "fld_j2tett1nl9",
+      "name": "attempt",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_1wl7e5dare",
+      "name": "kind",
+      "type": "select",
+      "default": "left_tab",
+      "options": [
+        {
+          "id": "opt_ai721uxgqo",
+          "value": "left_tab"
+        },
+        {
+          "id": "opt_r8cmrgd3lc",
+          "value": "left_window"
+        },
+        {
+          "id": "opt_8wdpla249j",
+          "value": "paste"
+        }
+      ]
+    },
+    {
+      "id": "fld_otfcsgrmdm",
+      "name": "at",
+      "type": "datetime"
+    }
+  ]
+}

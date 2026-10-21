@@ -1,0 +1,86 @@
+{
+  "model_id": "mdl_zxmux51vky",
+  "name": "lms_progress",
+  "label": "Progress",
+  "plural_label": "Progress",
+  "icon": "check-circle",
+  "title_field": "lesson",
+  "fields": [
+    {
+      "id": "fld_r0hzoy2uq8",
+      "name": "enrollment",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_auapsk6vu7",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_u5v39wu6kt",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    },
+    {
+      "id": "fld_3ipycrdphp",
+      "name": "lesson",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_w1wvaplb71",
+      "name": "status",
+      "type": "select",
+      "default": "started",
+      "options": [
+        {
+          "id": "opt_nu49cp8ou7",
+          "value": "started"
+        },
+        {
+          "id": "opt_y6l081c2og",
+          "value": "done"
+        }
+      ]
+    },
+    {
+      "id": "fld_wh8w05u2j9",
+      "name": "seconds",
+      "type": "int",
+      "default": 0,
+      "help": "Video watched, in seconds"
+    },
+    {
+      "id": "fld_ic0606p0qc",
+      "name": "done_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_7rgof7ki02",
+      "name": "reported_at",
+      "type": "datetime",
+      "help": "When a player last reported, to keep skipping ahead out"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_g5j8rgg9uo",
+      "fields": [
+        "user",
+        "lesson"
+      ],
+      "unique": true
+    }
+  ]
+}

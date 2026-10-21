@@ -1,0 +1,3 @@
+<page route="/assess/attempt/{attempt}" title="Quiz attempt" menu="false" icon="pencil-line" roles="member">
+  <questionnaire source="attempt_questionnaire" submit="submit_attempt" save="save_answer" watch="report_violation" redirect="/assess/attempt/{attempt}/review" label="Hand in"/>
+</page>

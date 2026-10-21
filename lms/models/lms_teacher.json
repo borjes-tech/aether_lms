@@ -1,0 +1,36 @@
+{
+  "model_id": "mdl_2xa8so1w95",
+  "name": "lms_teacher",
+  "label": "Teacher",
+  "plural_label": "Teachers",
+  "icon": "user-check",
+  "title_field": "user",
+  "fields": [
+    {
+      "id": "fld_xsrjfvvqo1",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_6aeccb5ccz",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_0uad8jyuh5",
+      "fields": [
+        "course",
+        "user"
+      ],
+      "unique": true
+    }
+  ]
+}

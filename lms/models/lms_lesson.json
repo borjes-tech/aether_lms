@@ -1,0 +1,139 @@
+{
+  "model_id": "mdl_2dxbyoba6t",
+  "name": "lms_lesson",
+  "label": "Lesson",
+  "plural_label": "Lessons",
+  "icon": "file-text",
+  "title_field": "title",
+  "fields": [
+    {
+      "id": "fld_l0dl59k7nv",
+      "name": "chapter",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_gfzbln5t8o",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_8nbe832au0",
+      "name": "position",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_o232lf01v9",
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 200
+    },
+    {
+      "id": "fld_tzbrl2fwr6",
+      "name": "kind",
+      "type": "select",
+      "default": "text",
+      "options": [
+        {
+          "id": "opt_j81wwdooz7",
+          "value": "text"
+        },
+        {
+          "id": "opt_ohzcsvegee",
+          "value": "video"
+        },
+        {
+          "id": "opt_tmbo9sfogq",
+          "value": "file"
+        },
+        {
+          "id": "opt_8vm2bnphd2",
+          "value": "quiz"
+        },
+        {
+          "id": "opt_s6529gaubj",
+          "value": "assignment"
+        }
+      ]
+    },
+    {
+      "id": "fld_fnw0rkhyi2",
+      "name": "body",
+      "type": "text",
+      "help": "Markdown"
+    },
+    {
+      "id": "fld_2zmh2ksma6",
+      "name": "video",
+      "type": "file",
+      "help": "An uploaded video: { key, name, mime, size }"
+    },
+    {
+      "id": "fld_ryhjsooz9g",
+      "name": "video_key",
+      "type": "string",
+      "max_length": 200,
+      "index": "plain",
+      "help": "Media key of the video, kept by the plugin for the media guard"
+    },
+    {
+      "id": "fld_bqvg1nz6uh",
+      "name": "video_link",
+      "type": "string",
+      "max_length": 500,
+      "help": "Or a web address of a video"
+    },
+    {
+      "id": "fld_y3ttn1q6ry",
+      "name": "file",
+      "type": "file",
+      "help": "A document to read or download"
+    },
+    {
+      "id": "fld_xz3y7vvmhl",
+      "name": "file_key",
+      "type": "string",
+      "max_length": 200,
+      "index": "plain",
+      "help": "Media key of the file, kept by the plugin for the media guard"
+    },
+    {
+      "id": "fld_43bc03uc5b",
+      "name": "preview",
+      "type": "bool",
+      "default": false,
+      "help": "Open to people who are not enrolled"
+    },
+    {
+      "id": "fld_q2nb4ncb31",
+      "name": "minutes",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_pohyxzpz3j",
+      "name": "notes",
+      "type": "text",
+      "help": "For the teachers only"
+    },
+    {
+      "id": "fld_xryvkmk86u",
+      "name": "hidden",
+      "type": "bool",
+      "default": false,
+      "help": "Taken out of the course; kept because learners finished it"
+    }
+  ],
+  "history": {
+    "enabled": true,
+    "keep_days": 2555,
+    "fields": "all"
+  }
+}

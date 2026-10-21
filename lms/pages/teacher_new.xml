@@ -1,0 +1,7 @@
+<page route="/learning/author/c/{course}/teachers/new" title="Add a teacher" menu="false" icon="plus" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" function="add_teacher" submit="Add" success="Added" redirect="/learning/author/c/{course}/teachers">
+    <group title="Teacher" cols="1">
+      <field name="user" label="Person" fieldType="link" source="people_list" optionLabel="name" entity="people" required="true"/>
+    </group>
+  </view>
+</page>

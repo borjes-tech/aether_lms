@@ -1,12 +1,22 @@
 [workspace]
 name = "lms"
-label = "Library Management System"
-version = "0.0.1-beta"
-description = "For managing books in a room"
+label = "Learning"
+version = "0.1.0"
+description = "Courses, lessons, progress, quizzes, cohorts, certificates and learning paths."
 long_description = """
-This is a long description.
+Learning management for Aether. Learners are signed-in users who may also be linked to a party (a customer or a
+partner) and a sponsor that pays for their seats. Authors write courses, a moderator publishes them, instructors teach,
+and progress is worked out by the server, never typed by the learner. See README.md and each plugin's docs/design.md;
+the whole design is in aether/docs/architecture/lms.
 """
+github = "https://github.com/Dawdaborje/aether_lms"
+website = "https://github.com/Dawdaborje/aether_lms"
+group_label = "Learning"
+group_icon = "./assets/lms.svg"
+authors = [
+    { name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com", github = "https://github.com/Dawdaborje", website = "https://www.thenoobengineer.online" },
+]
 
-[[addons]]
-name = "school"
-path = "./school"
+[workspace.plugins]
+lms = { path = "./lms" }
+lms_assess = { path = "./lms_assess" }

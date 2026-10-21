@@ -1,0 +1,16 @@
+<page route="/assess/work/{lesson}" title="Assignment" menu="false" icon="file-up" roles="member">
+  <button label="Back to the lesson" href="/learning/l/{lesson}" variant="outline"/>
+  <view type="form" source="assignment_view" function="submit_work" submit="Hand in" success="Handed in" redirect="/learning/l/{lesson}">
+    <group title="" cols="1">
+      <field name="title" label="Assignment" readonly="true"/>
+      <field name="state" label="State" readonly="true"/>
+      <field name="brief" label="" fieldType="markdown" readonly="true"/>
+      <field name="comment" label="Teacher's comment" fieldType="markdown" readonly="true"/>
+    </group>
+    <group title="Your work" cols="1">
+      <field name="answer" label="Your answer (when the assignment takes text)" fieldType="text"/>
+      <field name="link" label="Or a link (https://…)"/>
+      <field name="file" label="Or a file" fieldType="file" guard="lms_assess"/>
+    </group>
+  </view>
+</page>

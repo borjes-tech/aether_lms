@@ -1,0 +1,11 @@
+<page route="/assess/submissions/{lesson}" title="Hand-ins" menu="false" icon="inbox" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Back to the assignment" href="/assess/author/assignment/{lesson}" variant="outline"/>
+  <view type="list" source="submissions" open="/assess/grade/{id}">
+    <columns>
+      <column field="learner" label="Learner"/>
+      <column field="status" label="State" fieldType="badge"/>
+      <column field="submitted_at" label="Handed in"/>
+    </columns>
+    <empty title="No hand-ins" description="Work handed in shows here."/>
+  </view>
+</page>

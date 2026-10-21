@@ -1,0 +1,82 @@
+{
+  "model_id": "mdl_roqw7e8re1",
+  "name": "lms_question",
+  "label": "Question",
+  "plural_label": "Questions",
+  "icon": "circle-help",
+  "title_field": "text",
+  "fields": [
+    {
+      "id": "fld_kn3ksn2vhm",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_dcyhj0n7n6",
+      "name": "owner",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    },
+    {
+      "id": "fld_rut6bxxthg",
+      "name": "text",
+      "type": "text",
+      "required": true,
+      "help": "Markdown"
+    },
+    {
+      "id": "fld_71xj907gwn",
+      "name": "kind",
+      "type": "select",
+      "default": "single",
+      "options": [
+        {
+          "id": "opt_7p5klt6huy",
+          "value": "single"
+        },
+        {
+          "id": "opt_1rhr5usyah",
+          "value": "multiple"
+        },
+        {
+          "id": "opt_rn7wiu82ie",
+          "value": "short"
+        },
+        {
+          "id": "opt_31l1erngii",
+          "value": "open"
+        }
+      ]
+    },
+    {
+      "id": "fld_0eisb404n9",
+      "name": "options",
+      "type": "json",
+      "help": "[{ text, correct, why }] for single and multiple"
+    },
+    {
+      "id": "fld_39svwjcdul",
+      "name": "accepted",
+      "type": "json",
+      "help": "Answers that are right for a short question"
+    },
+    {
+      "id": "fld_cmvb4vwasc",
+      "name": "marks",
+      "type": "int",
+      "default": 1
+    },
+    {
+      "id": "fld_qo71fc8ypn",
+      "name": "topic",
+      "type": "string",
+      "max_length": 120,
+      "index": "plain"
+    }
+  ]
+}

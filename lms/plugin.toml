@@ -1,0 +1,108 @@
+[plugin]
+name = "lms"
+icon_path = "assets/logo.svg"
+label = "Learning"
+version = "0.1.0"
+description = "Courses with chapters and lessons, enrollment, progress the server works out, lesson order, reviews, and roles for authors, instructors and moderators."
+long_description = """
+Courses for Aether. Authors write courses of chapters and lessons (Markdown, an uploaded video or a video link, a file), send
+them for review, and a moderator publishes them. Learners enrol, open lessons in order when the course says so, and finish
+them; the plugin works out progress and announces when a course is complete. A learner is a signed-in user who may also be
+linked to a party and a sponsor. Written in Rust. See docs/design.md.
+"""
+authors = [{ name = "Aether", email = "hello@aether.local" }]
+dependencies = ["party"]
+# Quizzes and assignments come from lms_assess, when it is installed.
+optional_dependencies = ["lms_assess"]
+capabilities = ["db::query", "db::mutate", "db::transaction", "events::emit", "org::members", "plugins::call"]
+access_models = [
+  { name = "lms_category", permissions = ["read", "write"] },
+  { name = "lms_course", permissions = ["read", "write"] },
+  { name = "lms_teacher", permissions = ["read", "write"] },
+  { name = "lms_chapter", permissions = ["read", "write"] },
+  { name = "lms_lesson", permissions = ["read", "write"] },
+  { name = "lms_learner", permissions = ["read", "write"] },
+  { name = "lms_enrollment", permissions = ["read", "write"] },
+  { name = "lms_progress", permissions = ["read", "write"] },
+  { name = "lms_review", permissions = ["read", "write"] },
+  { name = "lms_setting", permissions = ["read", "write"] },
+]
+# Visitors may browse published courses and read preview lessons when the setting `guest_catalog` is on.
+public_functions = ["public_courses", "public_categories", "public_course", "public_header", "public_outline", "public_lesson"]
+public_capabilities = ["db::query"]
+public_access_models = [
+  { name = "lms_course", permissions = ["read"] },
+  { name = "lms_chapter", permissions = ["read"] },
+  { name = "lms_lesson", permissions = ["read"] },
+  { name = "lms_category", permissions = ["read"] },
+  { name = "lms_setting", permissions = ["read"] },
+]
+is_builtin = false
+wasm_file = "out/plugin.wasm"
+
+[media_guard]
+function = "can_read_media"
+
+[docs]
+dir = "docs"
+visibility = "authenticated"
+
+[[events]]
+name = "course_published"
+
+[[events]]
+name = "enrolled"
+
+[[events]]
+name = "left_course"
+
+[[events]]
+name = "lesson_completed"
+
+[[events]]
+name = "course_completed"
+
+[[command]]
+name = "seed"
+function = "seed_lms"
+help = "Create the organization's settings and a first category (idempotent)"
+on_install = true
+on_upgrade = true
+
+[[roles]]
+name = "lms_author"
+label = "Course author"
+description = "Writes and edits own draft courses, chapters and lessons, and sends them for review."
+
+[[roles]]
+name = "lms_instructor"
+label = "Instructor"
+description = "Teaches the courses they are named on: sees students and their progress."
+
+[[roles]]
+name = "lms_moderator"
+label = "Course moderator"
+description = "Reviews, publishes, sends back and archives courses; sees every course."
+
+[[roles]]
+name = "lms_evaluator"
+label = "Evaluator"
+description = "Does certification checks (used by the certificate plugin)."
+
+[[roles]]
+name = "lms_admin"
+label = "Learning administrator"
+description = "Settings, categories, learners' party links and everything else."
+
+[app]
+label = "Learning"
+icon = "graduation-cap"
+route = "/learning"
+description = "Courses, lessons and your progress"
+
+[plugin.api]
+version = "0.1"
+
+[plugin.meta]
+kind = "addon"
+workspace = "lms"

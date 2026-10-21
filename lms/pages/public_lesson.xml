@@ -1,0 +1,10 @@
+<page route="/learn/l/{id}" title="Lesson" public="true" menu="false" icon="file-text">
+  <heading source="public_lesson"/>
+  <view type="form" source="public_lesson">
+    <group title="" cols="1">
+      <field name="body" label="" fieldType="markdown" readonly="true"/>
+      <field name="video_link" label="Video" readonly="true"/>
+      <field name="navigation" label="" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+</page>

@@ -1,0 +1,19 @@
+<page route="/assess/author/quiz/{lesson}/results" title="Quiz results" menu="false" icon="chart-bar" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Back to the quiz" href="/assess/author/quiz/{lesson}" variant="outline"/>
+  <view type="form" source="quiz_stats">
+    <group title="" cols="1">
+      <field name="report" label="" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+  <view type="list" source="quiz_attempts" open="/assess/attempt/{id}/review">
+    <columns>
+      <column field="learner" label="Learner"/>
+      <column field="number" label="Attempt"/>
+      <column field="status" label="State" fieldType="badge"/>
+      <column field="percent" label="Score (%)"/>
+      <column field="violations" label="Left the tab"/>
+      <column field="started_at" label="Started"/>
+    </columns>
+    <empty title="No attempts yet" description="Attempts show here as learners take the quiz."/>
+  </view>
+</page>

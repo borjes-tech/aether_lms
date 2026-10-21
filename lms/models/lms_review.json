@@ -1,0 +1,52 @@
+{
+  "model_id": "mdl_1vkwukbmhd",
+  "name": "lms_review",
+  "label": "Review",
+  "plural_label": "Reviews",
+  "icon": "star",
+  "title_field": "course",
+  "fields": [
+    {
+      "id": "fld_o7pf8f6mg1",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_bxj5y959r5",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    },
+    {
+      "id": "fld_wn8al6lqcm",
+      "name": "rating",
+      "type": "int",
+      "required": true
+    },
+    {
+      "id": "fld_mtefe8dlel",
+      "name": "text",
+      "type": "text"
+    },
+    {
+      "id": "fld_zcuawzktx5",
+      "name": "at",
+      "type": "datetime"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_x9dg3727bu",
+      "fields": [
+        "course",
+        "user"
+      ],
+      "unique": true
+    }
+  ]
+}

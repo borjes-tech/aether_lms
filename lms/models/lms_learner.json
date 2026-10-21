@@ -1,0 +1,46 @@
+{
+  "model_id": "mdl_tode8cdy1l",
+  "name": "lms_learner",
+  "label": "Learner",
+  "plural_label": "Learners",
+  "icon": "user",
+  "title_field": "name_as_printed",
+  "fields": [
+    {
+      "id": "fld_6ukf8cplo7",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "unique"
+    },
+    {
+      "id": "fld_8m6cbb723q",
+      "name": "party",
+      "type": "link",
+      "target": "party.party",
+      "target_id": "mdl_mr76tss5ic",
+      "help": "A customer or partner this learner is"
+    },
+    {
+      "id": "fld_75ga40lpr7",
+      "name": "sponsor",
+      "type": "link",
+      "target": "party.party",
+      "target_id": "mdl_mr76tss5ic",
+      "help": "Who pays for this learner's seats"
+    },
+    {
+      "id": "fld_lz3crkn9rh",
+      "name": "name_as_printed",
+      "type": "string",
+      "max_length": 200,
+      "help": "Used on certificates"
+    },
+    {
+      "id": "fld_i32jvdcxuj",
+      "name": "joined_at",
+      "type": "datetime"
+    }
+  ]
+}

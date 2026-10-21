@@ -1,0 +1,22 @@
+<page route="/assess/quiz/{lesson}" title="Quiz" menu="false" icon="list-checks" roles="member">
+  <button label="Back to the lesson" href="/learning/l/{lesson}" variant="outline"/>
+  <view type="form" source="quiz_intro">
+    <header>
+      <button label="Start the quiz" function="start_attempt" confirm="Start now? If the quiz has a time limit the clock starts."/>
+    </header>
+    <group title="" cols="1">
+      <field name="title" label="Quiz" readonly="true"/>
+      <field name="summary" label="" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+  <view type="list" source="my_attempts" open="/assess/attempt/{id}/review">
+    <columns>
+      <column field="number" label="Attempt"/>
+      <column field="started_at" label="Started"/>
+      <column field="status" label="State" fieldType="badge"/>
+      <column field="percent" label="Score (%)"/>
+      <column field="passed" label="Passed" fieldType="boolean"/>
+    </columns>
+    <empty title="No attempts yet" description="Your attempts show here."/>
+  </view>
+</page>

@@ -1,0 +1,7 @@
+<page route="/learning/profile" title="My name on certificates" menu="false" icon="user" roles="member">
+  <view type="form" source="my_profile" function="update_profile" submit="Save" success="Saved">
+    <group title="Your name as it is printed" cols="1">
+      <field name="name_as_printed" label="Name" required="true"/>
+    </group>
+  </view>
+</page>

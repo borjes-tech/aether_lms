@@ -1,0 +1,29 @@
+<page route="/learning/c/{id}" title="Course" menu="false" icon="graduation-cap" roles="member">
+  <heading source="course_header">
+    <button label="All courses" href="/learning/catalog" variant="outline" size="sm"/>
+    <button label="Reviews" href="/learning/c/{id}/reviews" variant="outline" size="sm"/>
+    <button label="Write a review" href="/learning/c/{id}/rate" variant="outline" size="sm"/>
+  </heading>
+  <view type="form" source="course_info">
+    <header>
+      <button label="Enrol" function="enroll_here"/>
+      <button label="Leave" function="leave_here" confirm="Leave this course?"/>
+    </header>
+    <group title="" cols="1">
+      <field name="next_line" label="" fieldType="markdown" readonly="true"/>
+      <field name="summary" label="About" readonly="true"/>
+      <field name="rating_line" label="Rating" readonly="true"/>
+      <field name="description" label="Description" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+  <view type="list" source="course_lessons" open="/learning/l/{id}">
+    <columns>
+      <column field="chapter" label="Chapter"/>
+      <column field="title" label="Lesson"/>
+      <column field="kind" label="Kind"/>
+      <column field="minutes" label="Minutes"/>
+      <column field="state" label="" fieldType="badge"/>
+    </columns>
+    <empty title="No lessons yet" description="The author has not added any."/>
+  </view>
+</page>

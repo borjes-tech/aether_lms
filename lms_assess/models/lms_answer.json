@@ -1,0 +1,139 @@
+{
+  "model_id": "mdl_mn6cp1aisb",
+  "name": "lms_answer",
+  "label": "Answer",
+  "plural_label": "Answers",
+  "icon": "check",
+  "title_field": "question",
+  "fields": [
+    {
+      "id": "fld_tag70fpa0h",
+      "name": "attempt",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_1xxu707the",
+      "name": "question",
+      "type": "string",
+      "required": true,
+      "max_length": 64
+    },
+    {
+      "id": "fld_3q23v7rsg3",
+      "name": "position",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_tbgfch2r20",
+      "name": "text",
+      "type": "text",
+      "help": "The question as it was asked"
+    },
+    {
+      "id": "fld_rpqusyuk5z",
+      "name": "kind",
+      "type": "select",
+      "default": "single",
+      "options": [
+        {
+          "id": "opt_lhdfc8iiff",
+          "value": "single"
+        },
+        {
+          "id": "opt_3plzikn0r8",
+          "value": "multiple"
+        },
+        {
+          "id": "opt_76ba3zyenr",
+          "value": "short"
+        },
+        {
+          "id": "opt_5p7ioyswlh",
+          "value": "open"
+        }
+      ]
+    },
+    {
+      "id": "fld_e3dy4rfouy",
+      "name": "options",
+      "type": "json",
+      "help": "The options as they were asked, with the key"
+    },
+    {
+      "id": "fld_av10zg6114",
+      "name": "accepted",
+      "type": "json"
+    },
+    {
+      "id": "fld_15l718atn2",
+      "name": "out_of",
+      "type": "float",
+      "default": 1
+    },
+    {
+      "id": "fld_3iowky9io6",
+      "name": "given",
+      "type": "json",
+      "help": "The answer: text, number or list"
+    },
+    {
+      "id": "fld_in4l0eksnv",
+      "name": "marks",
+      "type": "float",
+      "default": 0
+    },
+    {
+      "id": "fld_dgdg1ai7dw",
+      "name": "result",
+      "type": "select",
+      "default": "pending",
+      "options": [
+        {
+          "id": "opt_wgzynrahcs",
+          "value": "pending"
+        },
+        {
+          "id": "opt_zsbflc0e6u",
+          "value": "right"
+        },
+        {
+          "id": "opt_ozawvmqtrl",
+          "value": "partly"
+        },
+        {
+          "id": "opt_mnufg78ui9",
+          "value": "wrong"
+        },
+        {
+          "id": "opt_ybfj3hyn8b",
+          "value": "blank"
+        }
+      ]
+    },
+    {
+      "id": "fld_yc0wvchocj",
+      "name": "marker",
+      "type": "string",
+      "max_length": 128
+    },
+    {
+      "id": "fld_f0u3z04q91",
+      "name": "comment",
+      "type": "text"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_xlvor617jm",
+      "fields": [
+        "attempt",
+        "question"
+      ],
+      "unique": true
+    }
+  ]
+}

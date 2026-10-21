@@ -1,0 +1,145 @@
+{
+  "model_id": "mdl_5zrff37pcf",
+  "name": "lms_quiz",
+  "label": "Quiz",
+  "plural_label": "Quizzes",
+  "icon": "list-checks",
+  "title_field": "title",
+  "fields": [
+    {
+      "id": "fld_cg3d3xyqv3",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_mgrxapywhp",
+      "name": "lesson",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "unique"
+    },
+    {
+      "id": "fld_fy3m3j8y9t",
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 200
+    },
+    {
+      "id": "fld_pofogrfvwi",
+      "name": "pass_percent",
+      "type": "int",
+      "default": 50
+    },
+    {
+      "id": "fld_652nzir3jt",
+      "name": "max_attempts",
+      "type": "int",
+      "default": 0,
+      "help": "0 = no limit"
+    },
+    {
+      "id": "fld_kfungrg7kl",
+      "name": "minutes",
+      "type": "int",
+      "default": 0,
+      "help": "0 = no time limit"
+    },
+    {
+      "id": "fld_x5n0bq8fu2",
+      "name": "shuffle",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "fld_fedbod9jxr",
+      "name": "draw",
+      "type": "int",
+      "default": 0,
+      "help": "Ask this many of the questions; 0 = all"
+    },
+    {
+      "id": "fld_4igihvcint",
+      "name": "scoring",
+      "type": "select",
+      "default": "all_or_nothing",
+      "options": [
+        {
+          "id": "opt_xziay1l4fm",
+          "value": "all_or_nothing"
+        },
+        {
+          "id": "opt_ohxng6m0ek",
+          "value": "partial"
+        }
+      ]
+    },
+    {
+      "id": "fld_la4kvmxbfv",
+      "name": "negative",
+      "type": "bool",
+      "default": false,
+      "help": "A wrong answer takes marks off"
+    },
+    {
+      "id": "fld_zsi40wqy88",
+      "name": "show_answers",
+      "type": "select",
+      "default": "never",
+      "options": [
+        {
+          "id": "opt_vfjgtho2ff",
+          "value": "never"
+        },
+        {
+          "id": "opt_haxxderqzv",
+          "value": "after_pass"
+        },
+        {
+          "id": "opt_200x2afxta",
+          "value": "after_last"
+        }
+      ]
+    },
+    {
+      "id": "fld_yw8oj9x1kh",
+      "name": "proctor",
+      "type": "select",
+      "default": "off",
+      "options": [
+        {
+          "id": "opt_iknftagnhb",
+          "value": "off"
+        },
+        {
+          "id": "opt_mxe6aum6xu",
+          "value": "log"
+        },
+        {
+          "id": "opt_rkl8nxofxg",
+          "value": "auto_submit"
+        }
+      ]
+    },
+    {
+      "id": "fld_fy224jd91u",
+      "name": "max_violations",
+      "type": "int",
+      "default": 3
+    },
+    {
+      "id": "fld_clt56m6oq7",
+      "name": "opens_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_fgi8elb15f",
+      "name": "closes_at",
+      "type": "datetime"
+    }
+  ]
+}

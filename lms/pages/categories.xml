@@ -1,0 +1,14 @@
+<page route="/learning/categories" title="Categories" menu="false" icon="folder" roles="lms_moderator,lms_admin">
+  <view type="list" source="list_categories" open="/learning/categories/{id}" create="/learning/categories/new" create_label="New category">
+    <search fields="name"/>
+    <columns>
+      <column field="name" label="Category"/>
+      <column field="courses" label="Courses"/>
+      <column field="position" label="Order"/>
+    </columns>
+    <actions>
+      <action name="delete" label="Delete" function="delete_category" confirm="Delete this category?" danger="true"/>
+    </actions>
+    <empty title="No categories" description="Use New category to add one."/>
+  </view>
+</page>

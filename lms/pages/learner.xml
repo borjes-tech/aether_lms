@@ -1,0 +1,10 @@
+<page route="/learning/learners/{id}" title="Learner" menu="false" icon="user" roles="lms_admin">
+  <view type="form" source="learner_form" function="update_learner" submit="Save" success="Saved">
+    <group title="Learner" cols="2">
+      <field name="name" label="Account" readonly="true"/>
+      <field name="name_as_printed" label="Printed as"/>
+      <field name="party" label="Party (a customer or partner)" fieldType="link" source="list_parties" optionLabel="display_name" entity="parties"/>
+      <field name="sponsor" label="Sponsor (pays for the seats)" fieldType="link" source="list_parties" optionLabel="display_name" entity="parties"/>
+    </group>
+  </view>
+</page>

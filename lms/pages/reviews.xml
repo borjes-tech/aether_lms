@@ -1,0 +1,12 @@
+<page route="/learning/c/{id}/reviews" title="Reviews" menu="false" icon="star" roles="member">
+  <button label="Back to the course" href="/learning/c/{id}" variant="outline"/>
+  <view type="list" source="course_reviews">
+    <columns>
+      <column field="name" label="Who"/>
+      <column field="rating" label="Stars"/>
+      <column field="text" label="Review"/>
+      <column field="at" label="When"/>
+    </columns>
+    <empty title="No reviews yet" description="Be the first to write one."/>
+  </view>
+</page>

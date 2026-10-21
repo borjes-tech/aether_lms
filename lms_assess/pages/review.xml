@@ -1,0 +1,8 @@
+<page route="/assess/attempt/{attempt}/review" title="Result" menu="false" icon="check" roles="member">
+  <view type="form" source="review_attempt">
+    <group title="" cols="1">
+      <field name="title" label="Quiz" readonly="true"/>
+      <field name="report" label="" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+</page>

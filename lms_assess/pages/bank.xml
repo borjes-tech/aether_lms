@@ -1,0 +1,20 @@
+<page route="/assess/author/c/{id}/bank" title="Question bank" menu="false" icon="library" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <heading source="bank_header">
+    <button label="Course" href="/learning/author/c/{id}" variant="outline" size="sm"/>
+    <button label="New question" href="/assess/author/c/{id}/q/new" size="sm"/>
+  </heading>
+  <view type="list" source="question_list" open="/assess/author/q/{id}">
+    <search fields="q"/>
+    <columns>
+      <column field="text" label="Question"/>
+      <column field="kind" label="Kind" fieldType="badge"/>
+      <column field="marks" label="Marks"/>
+      <column field="topic" label="Topic"/>
+      <column field="used" label="In quizzes"/>
+    </columns>
+    <actions>
+      <action name="delete" label="Delete" function="delete_question" confirm="Delete this question? Quizzes that use it lose it; answers already given keep their copy." danger="true"/>
+    </actions>
+    <empty title="No questions" description="Use New question to write the first one."/>
+  </view>
+</page>

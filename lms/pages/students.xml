@@ -1,0 +1,21 @@
+<page route="/learning/author/c/{id}/students" title="Learners" menu="false" icon="users" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Back to the course" href="/learning/author/c/{id}" variant="outline"/>
+  <view type="list" source="course_students">
+    <columns>
+      <column field="name" label="Learner"/>
+      <column field="progress" label="Done (%)"/>
+      <column field="source" label="Came by" fieldType="badge"/>
+      <column field="enrolled" label="Enrolled"/>
+      <column field="completed" label="Finished"/>
+    </columns>
+    <actions>
+      <action name="remove" label="Remove" function="remove_learner" confirm="Take this person out of the course? Their finished lessons are kept." danger="true"/>
+    </actions>
+    <empty title="No learners yet" description="People who enrol show here."/>
+  </view>
+  <view type="form" function="enroll_user" submit="Enrol" success="Enrolled">
+    <group title="Enrol someone" cols="2">
+      <field name="user" label="Person" fieldType="link" source="people_list" optionLabel="name" entity="people" required="true"/>
+    </group>
+  </view>
+</page>

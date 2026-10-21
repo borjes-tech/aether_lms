@@ -1,0 +1,21 @@
+<page route="/learning/author/l/{id}" title="Lesson" menu="false" icon="file-text" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Set up the quiz" href="/assess/author/quiz/{id}" variant="outline"/>
+  <button label="Set up the assignment" href="/assess/author/assignment/{id}" variant="outline"/>
+  <view type="form" source="lesson_form" function="update_lesson" submit="Save" success="Saved" redirect="/learning/author/c/{course}/outline">
+    <group title="Lesson" cols="2">
+      <field name="title" label="Title" colspan="2" required="true"/>
+      <field name="kind" label="Kind" fieldType="selection" options="text, video, file, quiz, assignment"/>
+      <field name="minutes" label="Minutes" fieldType="integer"/>
+      <field name="preview" label="Anyone can read it before enrolling" fieldType="boolean"/>
+      <field name="body" label="Text (Markdown)" fieldType="text" colspan="2"/>
+    </group>
+    <group title="Video and files" cols="2">
+      <field name="video" label="Video file" fieldType="file" guard="lms"/>
+      <field name="video_link" label="Or a video address"/>
+      <field name="file" label="Document" fieldType="file" guard="lms"/>
+    </group>
+    <group title="For teachers only" cols="1">
+      <field name="notes" label="Notes" fieldType="text"/>
+    </group>
+  </view>
+</page>

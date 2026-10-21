@@ -1,0 +1,76 @@
+{
+  "model_id": "mdl_f5kcfhampo",
+  "name": "lms_assignment",
+  "label": "Assignment",
+  "plural_label": "Assignments",
+  "icon": "file-up",
+  "title_field": "title",
+  "fields": [
+    {
+      "id": "fld_tji1wy2oix",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_57ohh03oy7",
+      "name": "lesson",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "unique"
+    },
+    {
+      "id": "fld_7kia0k4l3c",
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 200
+    },
+    {
+      "id": "fld_rqs46f5o1x",
+      "name": "brief",
+      "type": "text",
+      "help": "Markdown"
+    },
+    {
+      "id": "fld_xbjhfvfwmv",
+      "name": "accepts",
+      "type": "select",
+      "default": "text",
+      "options": [
+        {
+          "id": "opt_08v83kooep",
+          "value": "text"
+        },
+        {
+          "id": "opt_7odpgi91pf",
+          "value": "file"
+        },
+        {
+          "id": "opt_17devukrro",
+          "value": "link"
+        }
+      ]
+    },
+    {
+      "id": "fld_ddub8gsyut",
+      "name": "graded",
+      "type": "bool",
+      "default": true,
+      "help": "Pass or fail with a comment; off: handing it in is enough"
+    },
+    {
+      "id": "fld_fmw7pgeid9",
+      "name": "opens_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_4h98dglt8c",
+      "name": "closes_at",
+      "type": "datetime"
+    }
+  ]
+}

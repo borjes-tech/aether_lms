@@ -1,0 +1,42 @@
+{
+  "model_id": "mdl_4jqv9ujnhm",
+  "name": "lms_quiz_question",
+  "label": "Quiz question",
+  "plural_label": "Quiz questions",
+  "icon": "list",
+  "title_field": "question",
+  "fields": [
+    {
+      "id": "fld_66i0c9urho",
+      "name": "quiz",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_7fcifoa07h",
+      "name": "question",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_jnlt8afwep",
+      "name": "position",
+      "type": "int",
+      "default": 0
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_w7a3hbkgyo",
+      "fields": [
+        "quiz",
+        "question"
+      ],
+      "unique": true
+    }
+  ]
+}

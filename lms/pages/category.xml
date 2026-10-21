@@ -1,0 +1,8 @@
+<page route="/learning/categories/{id}" title="Category" menu="false" icon="folder" roles="lms_moderator,lms_admin">
+  <view type="form" source="get_category" function="update_category" submit="Save" success="Saved">
+    <group title="Category" cols="2">
+      <field name="name" label="Name" required="true"/>
+      <field name="position" label="Order" fieldType="integer"/>
+    </group>
+  </view>
+</page>

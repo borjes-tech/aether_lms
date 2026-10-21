@@ -1,0 +1,14 @@
+<page route="/learning/author" title="Authoring" icon="pencil" sort="10" menu_group="Teach" menu_group_icon="presentation" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="list" source="my_authored" open="/learning/author/c/{id}" create="/learning/author/new" create_label="New course">
+    <search fields="title"/>
+    <columns>
+      <column field="title" label="Course"/>
+      <column field="status" label="State" fieldType="badge"/>
+      <column field="lessons" label="Lessons"/>
+      <column field="enrollments" label="Learners"/>
+      <column field="author" label="Author"/>
+      <column field="edited" label="Changed"/>
+    </columns>
+    <empty title="No courses yet" description="Use New course to write the first one."/>
+  </view>
+</page>
