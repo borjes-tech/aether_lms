@@ -7,7 +7,7 @@ long_description = """
 Learning management for Aether. Learners are signed-in users who may also be linked to a party (a customer or a
 partner) and a sponsor that pays for their seats. Authors write courses, a moderator publishes them, instructors teach,
 and progress is worked out by the server, never typed by the learner. See README.md and each plugin's docs/design.md;
-the whole design is in aether/docs/architecture/lms.
+the whole design is in docs/.
 """
 github = "https://github.com/Dawdaborje/aether_lms"
 website = "https://github.com/Dawdaborje/aether_lms"

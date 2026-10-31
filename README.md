@@ -13,7 +13,7 @@ Courses and learning for Aether, built as WASM addons (Rust). This workspace rep
 | `lms_portal` | Public catalog and learner pages | planned |
 | `lms_hr_link` | Finished courses recorded as training results | planned |
 
-Design, roadmap and platform gaps: `aether/docs/architecture/lms/`.
+Design, roadmap and platform gaps: `docs/`.
 
 Roles live in `lms`: `lms_author`, `lms_instructor`, `lms_moderator`, `lms_evaluator`, `lms_admin`; learners need no role.
 Build a plugin with `make -C lms`. Load: `aether -c project/test/aether.toml --load-plugins ../../plugins/lms`.

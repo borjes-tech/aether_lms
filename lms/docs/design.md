@@ -6,7 +6,7 @@ order: 2
 # Learning (`lms`)
 
 Courses, lessons, enrolment, progress and reviews. Rust → WASM. Depends on `party`. The wider plan (quizzes, cohorts, certificates,
-paths, shop, portal) is in `aether/docs/architecture/lms`; this page is only what the plugin does today (phase 1).
+paths, shop, portal) is in the workspace `docs/` folder; this page is only what the plugin does today (phase 1).
 
 ## Models
 
