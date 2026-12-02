@@ -1,0 +1,12 @@
+<page route="/learning/learners" title="Learners" menu="false" icon="users" roles="lms_admin">
+  <view type="list" source="learners" open="/learning/learners/{id}">
+    <search fields="name,printed"/>
+    <columns>
+      <column field="name" label="Learner"/>
+      <column field="printed" label="Printed as"/>
+      <column field="party" label="Party"/>
+      <column field="sponsor" label="Sponsor"/>
+    </columns>
+    <empty title="No learners yet" description="People appear here when they enrol."/>
+  </view>
+</page>

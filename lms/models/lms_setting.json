@@ -1,0 +1,59 @@
+{
+  "model_id": "mdl_z9s0ldybns",
+  "name": "lms_setting",
+  "label": "Setting",
+  "plural_label": "Settings",
+  "icon": "settings",
+  "title_field": "key",
+  "fields": [
+    {
+      "id": "fld_2neebdrvq1",
+      "name": "key",
+      "type": "string",
+      "required": true,
+      "max_length": 40,
+      "index": "unique",
+      "help": "Always main"
+    },
+    {
+      "id": "fld_sdpb9173gx",
+      "name": "guest_catalog",
+      "type": "bool",
+      "default": true,
+      "help": "Visitors may browse the catalog and read preview lessons"
+    },
+    {
+      "id": "fld_rfwo93wvv4",
+      "name": "reviews_need_enrollment",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "id": "fld_av83f2ywuz",
+      "name": "authors_publish",
+      "type": "bool",
+      "default": false,
+      "help": "Authors may publish without a moderator"
+    },
+    {
+      "id": "fld_5m4wv0y8nf",
+      "name": "default_certificate",
+      "type": "select",
+      "default": "completion",
+      "options": [
+        {
+          "id": "opt_ciz1yjfueg",
+          "value": "off"
+        },
+        {
+          "id": "opt_7fnqczuvpi",
+          "value": "completion"
+        },
+        {
+          "id": "opt_wc1hn17muf",
+          "value": "evaluation"
+        }
+      ]
+    }
+  ]
+}

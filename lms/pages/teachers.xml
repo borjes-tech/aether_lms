@@ -1,0 +1,14 @@
+<page route="/learning/author/c/{id}/teachers" title="Teachers" menu="false" icon="user-check" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Back to the course" href="/learning/author/c/{id}" variant="outline"/>
+  <button label="Add a teacher" href="/learning/author/c/{id}/teachers/new"/>
+  <view type="list" source="list_teachers">
+    <columns>
+      <column field="name" label="Who"/>
+      <column field="author" label="Author" fieldType="boolean"/>
+    </columns>
+    <actions>
+      <action name="remove" label="Remove" function="remove_teacher" confirm="Remove this teacher?" danger="true"/>
+    </actions>
+    <empty title="No teachers" description="The author teaches the course."/>
+  </view>
+</page>

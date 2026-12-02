@@ -1,0 +1,14 @@
+<page route="/learning" title="My learning" icon="graduation-cap" sort="1" roles="member">
+  <button label="Find a course" href="/learning/catalog"/>
+  <button label="My name on certificates" href="/learning/profile" variant="outline"/>
+  <view type="list" source="my_courses" open="/learning/c/{id}">
+    <columns>
+      <column field="title" label="Course"/>
+      <column field="state" label="State" fieldType="badge"/>
+      <column field="next" label="Next lesson"/>
+      <column field="progress" label="Done (%)"/>
+      <column field="enrolled" label="Since"/>
+    </columns>
+    <empty title="You have not started a course" description="Find a course in the catalog and enrol."/>
+  </view>
+</page>

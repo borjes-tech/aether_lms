@@ -1,0 +1,120 @@
+{
+  "model_id": "mdl_oi9iyxj6no",
+  "name": "lms_enrollment",
+  "label": "Enrollment",
+  "plural_label": "Enrollments",
+  "icon": "user-plus",
+  "title_field": "user",
+  "fields": [
+    {
+      "id": "fld_wz9xxsy456",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_sy6p8ruxtr",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    },
+    {
+      "id": "fld_wz906svvee",
+      "name": "role",
+      "type": "select",
+      "default": "student",
+      "options": [
+        {
+          "id": "opt_sf3e3pmi57",
+          "value": "student"
+        },
+        {
+          "id": "opt_e741r4nc22",
+          "value": "auditor"
+        }
+      ]
+    },
+    {
+      "id": "fld_ospc8r5iqz",
+      "name": "source",
+      "type": "select",
+      "default": "self",
+      "options": [
+        {
+          "id": "opt_d2vv0qikv1",
+          "value": "self"
+        },
+        {
+          "id": "opt_82y9thqk7x",
+          "value": "cohort"
+        },
+        {
+          "id": "opt_b73ye606ra",
+          "value": "path"
+        },
+        {
+          "id": "opt_eae85xoy95",
+          "value": "staff"
+        },
+        {
+          "id": "opt_hlovtgjqc5",
+          "value": "shop"
+        },
+        {
+          "id": "opt_ii8mdoc4nr",
+          "value": "sponsor"
+        }
+      ]
+    },
+    {
+      "id": "fld_cik4vn5g7y",
+      "name": "sponsor",
+      "type": "link",
+      "target": "party.party",
+      "target_id": "mdl_mr76tss5ic"
+    },
+    {
+      "id": "fld_mocif8zybo",
+      "name": "current_lesson",
+      "type": "string",
+      "max_length": 64
+    },
+    {
+      "id": "fld_tlop48s2it",
+      "name": "progress",
+      "type": "int",
+      "default": 0,
+      "help": "0 to 100, worked out from the lessons finished"
+    },
+    {
+      "id": "fld_xrhvmj3nin",
+      "name": "enrolled_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_n0kh5ycot8",
+      "name": "completed_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_vt7h7bgueh",
+      "name": "left_at",
+      "type": "datetime",
+      "help": "Set when the learner left or was removed; their work is kept"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_98neu3y9u1",
+      "fields": [
+        "course",
+        "user"
+      ],
+      "unique": true
+    }
+  ]
+}

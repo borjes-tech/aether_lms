@@ -1,0 +1,11 @@
+<page route="/assess/banks" title="Question banks" menu="false" icon="library" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Back to marking" href="/assess" variant="outline"/>
+  <view type="list" source="banks" open="/assess/author/c/{id}/bank">
+    <columns>
+      <column field="title" label="Course"/>
+      <column field="status" label="State" fieldType="badge"/>
+      <column field="questions" label="Questions"/>
+    </columns>
+    <empty title="No courses" description="Questions belong to a course you write or teach."/>
+  </view>
+</page>

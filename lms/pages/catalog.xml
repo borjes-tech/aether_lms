@@ -1,0 +1,14 @@
+<page route="/learning/catalog" title="Courses" icon="library" sort="2" roles="member">
+  <view type="list" source="list_courses" open="/learning/c/{id}">
+    <search fields="title,summary,tags"/>
+    <columns>
+      <column field="title" label="Course"/>
+      <column field="category" label="Category"/>
+      <column field="author" label="By"/>
+      <column field="lessons" label="Lessons"/>
+      <column field="rating" label="Rating"/>
+      <column field="enrolled" label="Enrolled" fieldType="boolean"/>
+    </columns>
+    <empty title="No courses yet" description="Published courses show here."/>
+  </view>
+</page>

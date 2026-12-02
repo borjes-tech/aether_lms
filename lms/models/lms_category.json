@@ -1,0 +1,24 @@
+{
+  "model_id": "mdl_2mpqhf9ktm",
+  "name": "lms_category",
+  "label": "Category",
+  "plural_label": "Categories",
+  "icon": "folder",
+  "title_field": "name",
+  "fields": [
+    {
+      "id": "fld_udunypog51",
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "max_length": 120,
+      "index": "unique"
+    },
+    {
+      "id": "fld_r5irbmvyjf",
+      "name": "position",
+      "type": "int",
+      "default": 0
+    }
+  ]
+}

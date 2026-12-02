@@ -1,0 +1,16 @@
+<page route="/assess/author/assignment/{lesson}" title="Assignment" menu="false" icon="file-up" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <heading title="Assignment">
+    <button label="Lesson" href="/learning/author/l/{lesson}" variant="outline" size="sm"/>
+    <button label="Hand-ins" href="/assess/submissions/{lesson}" variant="outline" size="sm"/>
+  </heading>
+  <view type="form" source="assignment_form" function="save_assignment" submit="Save" success="Saved">
+    <group title="Assignment" cols="2">
+      <field name="title" label="Title" colspan="2"/>
+      <field name="brief" label="What to do (Markdown)" fieldType="text" colspan="2"/>
+      <field name="accepts" label="Learners hand in" fieldType="selection" options="text, file, link"/>
+      <field name="graded" label="A teacher passes or fails it" fieldType="boolean"/>
+      <field name="opens_at" label="Opens (2026-11-02T14:00)"/>
+      <field name="closes_at" label="Closes"/>
+    </group>
+  </view>
+</page>

@@ -1,0 +1,10 @@
+<page route="/learning/review/{id}" title="Review a course" menu="false" icon="check-check" roles="lms_moderator,lms_admin">
+  <heading source="author_header">
+    <button label="Read the course" href="/learning/c/{id}" variant="outline" size="sm"/>
+  </heading>
+  <view type="form" function="send_back" submit="Send back" success="Sent back" redirect="/learning/review">
+    <group title="Not ready? Say what to change" cols="1">
+      <field name="reason" label="Reason" fieldType="text" required="true"/>
+    </group>
+  </view>
+</page>

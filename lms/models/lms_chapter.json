@@ -1,0 +1,31 @@
+{
+  "model_id": "mdl_p845zpd3r3",
+  "name": "lms_chapter",
+  "label": "Chapter",
+  "plural_label": "Chapters",
+  "icon": "book",
+  "title_field": "title",
+  "fields": [
+    {
+      "id": "fld_6gsf00k95o",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_ddfetl31u4",
+      "name": "position",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_7bys6qa9go",
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 200
+    }
+  ]
+}

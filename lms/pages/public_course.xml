@@ -1,0 +1,22 @@
+<page route="/learn/c/{id}" title="Course" public="true" menu="false" icon="graduation-cap">
+  <heading source="public_header">
+    <button label="All courses" href="/learn" variant="outline" size="sm"/>
+  </heading>
+  <view type="form" source="public_course">
+    <group title="" cols="1">
+      <field name="rating_line" label="Rating" readonly="true"/>
+      <field name="description" label="Description" fieldType="markdown" readonly="true"/>
+      <field name="sign_in" label="" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+  <view type="list" source="public_outline" open="/learn/l/{id}">
+    <columns>
+      <column field="chapter" label="Chapter"/>
+      <column field="title" label="Lesson"/>
+      <column field="kind" label="Kind"/>
+      <column field="minutes" label="Minutes"/>
+      <column field="state" label="" fieldType="badge"/>
+    </columns>
+    <empty title="No lessons yet" description="The author has not added any."/>
+  </view>
+</page>

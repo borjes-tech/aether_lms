@@ -1,0 +1,12 @@
+<page route="/learning/setup" title="Setup" icon="settings" sort="90" menu_group="Teach" roles="lms_admin">
+  <button label="Categories" href="/learning/categories" variant="outline"/>
+  <button label="Learners" href="/learning/learners" variant="outline"/>
+  <view type="form" source="get_settings" function="set_settings" submit="Save" success="Saved">
+    <group title="Learning" cols="1">
+      <field name="guest_catalog" label="Visitors may browse the catalog and read preview lessons" fieldType="boolean"/>
+      <field name="reviews_need_enrollment" label="Only enrolled learners can review a course" fieldType="boolean"/>
+      <field name="authors_publish" label="Authors publish without a moderator" fieldType="boolean"/>
+      <field name="default_certificate" label="Certificate for new courses" fieldType="selection" options="off, completion, evaluation"/>
+    </group>
+  </view>
+</page>

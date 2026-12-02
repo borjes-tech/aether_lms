@@ -1,0 +1,7 @@
+<page route="/learning/author/c/{course}/chapter/new" title="New chapter" menu="false" icon="plus" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" function="add_chapter" submit="Add chapter" success="Added" redirect="/learning/author/c/{course}/outline">
+    <group title="Chapter" cols="1">
+      <field name="title" label="Title" required="true"/>
+    </group>
+  </view>
+</page>

@@ -1,0 +1,16 @@
+<page route="/assess/grade/{id}" title="Grade a hand-in" menu="false" icon="inbox" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" source="submission_form" function="grade_submission" submit="Save" success="Saved" redirect="/assess">
+    <group title="Hand-in" cols="2">
+      <field name="learner" label="Learner" readonly="true"/>
+      <field name="assignment" label="Assignment" readonly="true"/>
+      <field name="brief" label="Brief" fieldType="markdown" readonly="true" colspan="2"/>
+      <field name="answer" label="Answer" fieldType="markdown" readonly="true" colspan="2"/>
+      <field name="link" label="Link" readonly="true"/>
+      <field name="file" label="File" fieldType="file" readonly="true"/>
+    </group>
+    <group title="Result" cols="2">
+      <field name="status" label="Result" fieldType="selection" options="pass, fail, returned" required="true"/>
+      <field name="comment" label="Comment" fieldType="text" colspan="2"/>
+    </group>
+  </view>
+</page>

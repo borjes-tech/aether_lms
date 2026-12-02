@@ -1,0 +1,14 @@
+<page route="/learning/review" title="To review" icon="check-check" sort="20" menu_group="Teach" roles="lms_moderator,lms_admin">
+  <view type="list" source="review_queue" open="/learning/review/{id}">
+    <columns>
+      <column field="title" label="Course"/>
+      <column field="author" label="Author"/>
+      <column field="lessons" label="Lessons"/>
+      <column field="sent" label="Sent"/>
+    </columns>
+    <actions>
+      <action name="publish" label="Publish" function="publish_course" confirm="Publish this course?"/>
+    </actions>
+    <empty title="Nothing to review" description="Courses sent for review show here."/>
+  </view>
+</page>

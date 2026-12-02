@@ -1,0 +1,8 @@
+<page route="/learning/c/{course}/rate" title="Write a review" menu="false" icon="star" roles="member">
+  <view type="form" function="rate_course" submit="Send" success="Thank you" redirect="/learning/c/{course}">
+    <group title="Your review" cols="1">
+      <field name="rating" label="Stars (1 to 5)" fieldType="integer" required="true"/>
+      <field name="text" label="What did you think?" fieldType="text"/>
+    </group>
+  </view>
+</page>

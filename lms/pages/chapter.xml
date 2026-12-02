@@ -1,0 +1,10 @@
+<page route="/learning/author/ch/{id}" title="Chapter" menu="false" icon="book" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" source="get_chapter" function="update_chapter" submit="Save" success="Saved" redirect="/learning/author/c/{course}/outline">
+    <header>
+      <button label="Add a lesson" href="/learning/author/ch/{id}/lesson/new"/>
+    </header>
+    <group title="Chapter" cols="1">
+      <field name="title" label="Title" required="true"/>
+    </group>
+  </view>
+</page>

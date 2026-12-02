@@ -1,0 +1,191 @@
+{
+  "model_id": "mdl_ryg16ovjlh",
+  "name": "lms_course",
+  "label": "Course",
+  "plural_label": "Courses",
+  "icon": "graduation-cap",
+  "title_field": "title",
+  "fields": [
+    {
+      "id": "fld_4xqci6mwzo",
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 200
+    },
+    {
+      "id": "fld_p2tizbe3ta",
+      "name": "slug",
+      "type": "string",
+      "required": true,
+      "max_length": 120,
+      "index": "unique"
+    },
+    {
+      "id": "fld_ffte60fmz3",
+      "name": "summary",
+      "type": "string",
+      "max_length": 300
+    },
+    {
+      "id": "fld_cdq226d5mc",
+      "name": "description",
+      "type": "text",
+      "help": "Markdown"
+    },
+    {
+      "id": "fld_bgpdr21u8a",
+      "name": "image",
+      "type": "image"
+    },
+    {
+      "id": "fld_lasvxrx4r2",
+      "name": "intro_video",
+      "type": "string",
+      "max_length": 500,
+      "help": "A web address"
+    },
+    {
+      "id": "fld_tn0nml4m1s",
+      "name": "category",
+      "type": "string",
+      "max_length": 64,
+      "index": "plain",
+      "help": "Key of the category"
+    },
+    {
+      "id": "fld_7kkkbh6x2a",
+      "name": "tags",
+      "type": "string",
+      "max_length": 300
+    },
+    {
+      "id": "fld_6zvmw68dwq",
+      "name": "status",
+      "type": "select",
+      "default": "draft",
+      "options": [
+        {
+          "id": "opt_09rwaih6dv",
+          "value": "draft"
+        },
+        {
+          "id": "opt_a3bbvr5lng",
+          "value": "review"
+        },
+        {
+          "id": "opt_bikmswe3zg",
+          "value": "published"
+        },
+        {
+          "id": "opt_hf34b1nkv0",
+          "value": "archived"
+        }
+      ],
+      "index": "plain"
+    },
+    {
+      "id": "fld_xcqhsq75dx",
+      "name": "author",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain",
+      "help": "The user who wrote it"
+    },
+    {
+      "id": "fld_e32zvt2gpk",
+      "name": "featured",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "fld_2ewzto86kl",
+      "name": "self_paced",
+      "type": "bool",
+      "default": true,
+      "help": "Off: learners come only through a cohort"
+    },
+    {
+      "id": "fld_s4p8w9ce27",
+      "name": "enforce_order",
+      "type": "bool",
+      "default": false,
+      "help": "Lessons open one after the other"
+    },
+    {
+      "id": "fld_abz1va28bp",
+      "name": "prevent_skipping",
+      "type": "bool",
+      "default": false,
+      "help": "A video counts as watched only when it was played through"
+    },
+    {
+      "id": "fld_0u1gw1menv",
+      "name": "certificate",
+      "type": "select",
+      "default": "off",
+      "options": [
+        {
+          "id": "opt_al9qwixv62",
+          "value": "off"
+        },
+        {
+          "id": "opt_a8uk9yb1hr",
+          "value": "completion"
+        },
+        {
+          "id": "opt_uiy0q5hkpa",
+          "value": "evaluation"
+        }
+      ]
+    },
+    {
+      "id": "fld_vhcdplr4in",
+      "name": "review_note",
+      "type": "text",
+      "help": "Why a moderator sent it back"
+    },
+    {
+      "id": "fld_3agepj6ym6",
+      "name": "published_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_hrm945opt8",
+      "name": "edited_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_i9sdyvtw5e",
+      "name": "lessons",
+      "type": "int",
+      "default": 0,
+      "help": "Kept up to date by the plugin"
+    },
+    {
+      "id": "fld_7139qc48oo",
+      "name": "enrollments",
+      "type": "int",
+      "default": 0,
+      "help": "Kept up to date by the plugin"
+    },
+    {
+      "id": "fld_lnk3xmfgv4",
+      "name": "rating_sum",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "id": "fld_611mvzcsxe",
+      "name": "rating_count",
+      "type": "int",
+      "default": 0
+    }
+  ],
+  "history": {
+    "enabled": true,
+    "keep_days": 2555,
+    "fields": "all"
+  }
+}

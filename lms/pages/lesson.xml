@@ -1,0 +1,15 @@
+<page route="/learning/l/{id}" title="Lesson" menu="false" icon="file-text" roles="member">
+  <heading source="lesson_header"/>
+  <player source="lesson_player" report="watch_here"/>
+  <view type="form" source="open_lesson">
+    <header>
+      <button label="Mark as done" function="complete_lesson"/>
+    </header>
+    <group title="" cols="1">
+      <field name="done" label="State" readonly="true"/>
+      <field name="body" label="" fieldType="markdown" readonly="true"/>
+      <field name="file" label="File" fieldType="file" readonly="true"/>
+      <field name="navigation" label="" fieldType="markdown" readonly="true"/>
+    </group>
+  </view>
+</page>

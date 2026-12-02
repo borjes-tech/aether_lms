@@ -1,0 +1,46 @@
+<page route="/assess/author/quiz/{lesson}" title="Quiz" menu="false" icon="list-checks" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <heading source="quiz_header">
+    <button label="Lesson" href="/learning/author/l/{lesson}" variant="outline" size="sm"/>
+    <button label="Results" href="/assess/author/quiz/{lesson}/results" variant="outline" size="sm"/>
+  </heading>
+  <view type="list" source="quiz_question_rows">
+    <columns>
+      <column field="number" label="#"/>
+      <column field="text" label="Question"/>
+      <column field="kind" label="Kind" fieldType="badge"/>
+      <column field="marks" label="Marks"/>
+    </columns>
+    <actions>
+      <action name="up" label="Move up" function="quiz_question_up"/>
+      <action name="down" label="Move down" function="quiz_question_down"/>
+      <action name="remove" label="Take out" function="remove_quiz_question" confirm="Take this question out of the quiz?" danger="true"/>
+    </actions>
+    <empty title="No questions yet" description="Add questions from the bank of the course below."/>
+  </view>
+  <view type="form" function="add_quiz_question" submit="Add to the quiz" success="Added">
+    <group title="Add a question from the bank" cols="2">
+      <field name="question" label="Question" fieldType="link" source="question_choices" optionLabel="name" entity="question" required="true"/>
+    </group>
+  </view>
+  <view type="form" source="quiz_form" function="save_quiz" submit="Save settings" success="Saved">
+    <group title="Rules" cols="2">
+      <field name="title" label="Title" colspan="2"/>
+      <field name="pass_percent" label="Pass mark (%)" fieldType="integer"/>
+      <field name="max_attempts" label="Attempts (0 = no limit)" fieldType="integer"/>
+      <field name="minutes" label="Minutes (0 = no limit)" fieldType="integer"/>
+      <field name="draw" label="Ask only this many questions (0 = all)" fieldType="integer"/>
+      <field name="shuffle" label="Shuffle the questions" fieldType="boolean"/>
+      <field name="scoring" label="Several-answer questions" fieldType="selection" options="all_or_nothing, partial"/>
+      <field name="negative" label="A wrong answer takes marks off" fieldType="boolean"/>
+      <field name="show_answers" label="Show the right answers" fieldType="selection" options="never, after_pass, after_last"/>
+    </group>
+    <group title="Watching" cols="2">
+      <field name="proctor" label="When a learner leaves the tab" fieldType="selection" options="off, log, auto_submit"/>
+      <field name="max_violations" label="Leaves allowed before it is handed in" fieldType="integer"/>
+    </group>
+    <group title="Open between" cols="2">
+      <field name="opens_at" label="Opens (2026-11-02T14:00)"/>
+      <field name="closes_at" label="Closes"/>
+    </group>
+  </view>
+</page>

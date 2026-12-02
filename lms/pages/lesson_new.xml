@@ -1,0 +1,8 @@
+<page route="/learning/author/ch/{chapter}/lesson/new" title="New lesson" menu="false" icon="plus" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" function="add_lesson" submit="Add lesson" success="Added" redirect="/learning/author/l/{id}">
+    <group title="Lesson" cols="2">
+      <field name="title" label="Title" colspan="2" required="true"/>
+      <field name="kind" label="Kind" fieldType="selection" options="text, video, file, quiz, assignment"/>
+    </group>
+  </view>
+</page>

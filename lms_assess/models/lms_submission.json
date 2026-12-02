@@ -1,0 +1,121 @@
+{
+  "model_id": "mdl_ihzjgv9sjl",
+  "name": "lms_submission",
+  "label": "Submission",
+  "plural_label": "Submissions",
+  "icon": "inbox",
+  "title_field": "assignment",
+  "fields": [
+    {
+      "id": "fld_my30i4qdl6",
+      "name": "assignment",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_bo3cshreix",
+      "name": "course",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_12dqvbf60x",
+      "name": "lesson",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "index": "plain"
+    },
+    {
+      "id": "fld_smi0az22b3",
+      "name": "user",
+      "type": "string",
+      "required": true,
+      "max_length": 128,
+      "index": "plain"
+    },
+    {
+      "id": "fld_1g2kx60yos",
+      "name": "answer",
+      "type": "text"
+    },
+    {
+      "id": "fld_unh0n9vw2o",
+      "name": "link",
+      "type": "string",
+      "max_length": 500
+    },
+    {
+      "id": "fld_4z3lsv6log",
+      "name": "file",
+      "type": "file"
+    },
+    {
+      "id": "fld_f07blyvsgh",
+      "name": "file_key",
+      "type": "string",
+      "max_length": 200,
+      "index": "plain"
+    },
+    {
+      "id": "fld_htx1cw6h04",
+      "name": "status",
+      "type": "select",
+      "default": "submitted",
+      "options": [
+        {
+          "id": "opt_u2akz03jc0",
+          "value": "submitted"
+        },
+        {
+          "id": "opt_nfa5blr4wa",
+          "value": "pass"
+        },
+        {
+          "id": "opt_o0geu16ki7",
+          "value": "fail"
+        },
+        {
+          "id": "opt_8j9a4w8eni",
+          "value": "returned"
+        }
+      ],
+      "index": "plain"
+    },
+    {
+      "id": "fld_m2jbfmuyqk",
+      "name": "comment",
+      "type": "text"
+    },
+    {
+      "id": "fld_mijjhxmx89",
+      "name": "marker",
+      "type": "string",
+      "max_length": 128
+    },
+    {
+      "id": "fld_wqapqsppit",
+      "name": "submitted_at",
+      "type": "datetime"
+    },
+    {
+      "id": "fld_0knlxqqcqs",
+      "name": "marked_at",
+      "type": "datetime"
+    }
+  ],
+  "indexes": [
+    {
+      "id": "idx_tpukssrq6o",
+      "fields": [
+        "assignment",
+        "user"
+      ],
+      "unique": true
+    }
+  ]
+}

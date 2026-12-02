@@ -1,0 +1,15 @@
+<page route="/assess/mark/{id}" title="Mark an answer" menu="false" icon="check" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <button label="Back to marking" href="/assess" variant="outline"/>
+  <view type="form" source="answer_to_mark" function="mark_answer" submit="Save marks" success="Marked" redirect="/assess">
+    <group title="Answer" cols="2">
+      <field name="learner" label="Learner" readonly="true"/>
+      <field name="out_of" label="Out of" readonly="true"/>
+      <field name="question" label="Question" fieldType="markdown" readonly="true" colspan="2"/>
+      <field name="answer" label="Answer" fieldType="markdown" readonly="true" colspan="2"/>
+    </group>
+    <group title="Marks" cols="2">
+      <field name="marks" label="Marks" fieldType="number" required="true"/>
+      <field name="comment" label="Comment for the learner" fieldType="text" colspan="2"/>
+    </group>
+  </view>
+</page>

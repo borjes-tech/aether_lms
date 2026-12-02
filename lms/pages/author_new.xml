@@ -1,0 +1,9 @@
+<page route="/learning/author/new" title="New course" menu="false" icon="plus" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" function="create_course" submit="Create course" success="Course created" redirect="/learning/author/c/{id}/outline">
+    <group title="Course" cols="2">
+      <field name="title" label="Title" colspan="2" required="true"/>
+      <field name="summary" label="One line about it" colspan="2"/>
+      <field name="category" label="Category" fieldType="link" source="list_categories" optionLabel="name" entity="categories"/>
+    </group>
+  </view>
+</page>

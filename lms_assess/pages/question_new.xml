@@ -1,0 +1,12 @@
+<page route="/assess/author/c/{course}/q/new" title="New question" menu="false" icon="plus" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <view type="form" function="save_question" submit="Save question" success="Saved" redirect="/assess/author/c/{course}/bank">
+    <group title="Question" cols="2">
+      <field name="text" label="Question (Markdown)" fieldType="text" colspan="2" required="true"/>
+      <field name="kind" label="Kind" fieldType="selection" options="single, multiple, short, open"/>
+      <field name="marks" label="Marks" fieldType="integer"/>
+      <field name="topic" label="Topic"/>
+      <field name="options_text" label="Options, one to a line" fieldType="text" colspan="2" help="Start the right ones with *. After a | you can write why: * Paris | the capital. For one-answer and several-answer questions."/>
+      <field name="accepted_text" label="Answers that count as right, one to a line" fieldType="text" colspan="2" help="For short-answer questions. Capital letters and extra spaces do not matter."/>
+    </group>
+  </view>
+</page>

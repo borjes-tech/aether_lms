@@ -1,0 +1,36 @@
+<page route="/learning/author/c/{id}/outline" title="Outline" menu="false" icon="list-tree" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <heading source="author_header">
+    <button label="Course" href="/learning/author/c/{id}" variant="outline" size="sm"/>
+    <button label="New chapter" href="/learning/author/c/{id}/chapter/new" size="sm"/>
+  </heading>
+  <view type="list" source="chapter_rows" open="/learning/author/ch/{id}">
+    <columns>
+      <column field="position" label="#"/>
+      <column field="title" label="Chapter"/>
+      <column field="lessons" label="Lessons"/>
+    </columns>
+    <actions>
+      <action name="up" label="Move up" function="chapter_up"/>
+      <action name="down" label="Move down" function="chapter_down"/>
+      <action name="delete" label="Delete" function="delete_chapter" confirm="Delete this chapter?" danger="true"/>
+    </actions>
+    <empty title="No chapters" description="Add a chapter, then lessons in it."/>
+  </view>
+  <view type="list" source="lesson_rows" open="/learning/author/l/{id}">
+    <columns>
+      <column field="chapter" label="Chapter"/>
+      <column field="title" label="Lesson"/>
+      <column field="kind" label="Kind"/>
+      <column field="minutes" label="Minutes"/>
+      <column field="preview" label="Preview" fieldType="boolean"/>
+      <column field="state" label="" fieldType="badge"/>
+    </columns>
+    <actions>
+      <action name="up" label="Move up" function="lesson_up"/>
+      <action name="down" label="Move down" function="lesson_down"/>
+      <action name="restore" label="Put back" function="restore_lesson"/>
+      <action name="delete" label="Delete" function="delete_lesson" confirm="Delete this lesson? One that learners have worked on is hidden instead." danger="true"/>
+    </actions>
+    <empty title="No lessons" description="Open a chapter to add the first lesson."/>
+  </view>
+</page>

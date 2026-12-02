@@ -1,0 +1,22 @@
+<page route="/assess" title="Marking" menu="true" icon="list-checks" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <heading title="Marking" subtitle="Answers and hand-ins waiting for a teacher">
+    <button label="Question banks" href="/assess/banks" variant="outline" size="sm"/>
+  </heading>
+  <view type="list" source="marking_queue" open="/assess/mark/{id}">
+    <columns>
+      <column field="learner" label="Learner"/>
+      <column field="question" label="Question"/>
+      <column field="answer" label="Answer"/>
+      <column field="submitted_at" label="Handed in"/>
+    </columns>
+    <empty title="Nothing to mark" description="Open answers of quizzes show here once learners hand them in."/>
+  </view>
+  <view type="list" source="work_queue" open="/assess/grade/{id}">
+    <columns>
+      <column field="learner" label="Learner"/>
+      <column field="assignment" label="Assignment"/>
+      <column field="submitted_at" label="Handed in"/>
+    </columns>
+    <empty title="No hand-ins waiting" description="Assignments handed in show here."/>
+  </view>
+</page>

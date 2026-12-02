@@ -1,0 +1,37 @@
+<page route="/learning/author/c/{id}" title="Course" menu="false" icon="pencil" roles="lms_author,lms_instructor,lms_moderator,lms_admin">
+  <heading source="author_header">
+    <button label="Outline" href="/learning/author/c/{id}/outline" size="sm"/>
+    <button label="Teachers" href="/learning/author/c/{id}/teachers" variant="outline" size="sm"/>
+    <button label="Learners" href="/learning/author/c/{id}/students" variant="outline" size="sm"/>
+    <button label="See it as a learner" href="/learning/c/{id}" variant="outline" size="sm"/>
+  </heading>
+  <view type="form" source="course_form" function="update_course" submit="Save" success="Saved">
+    <header>
+      <button label="Send for review" function="submit_for_review" confirm="Send the course to a moderator?"/>
+      <button label="Publish" function="publish_course" confirm="Publish the course now?"/>
+      <button label="Archive" function="archive_course" confirm="Archive the course? New learners can no longer find it."/>
+      <button label="Restore" function="restore_course"/>
+      <button label="Delete" function="delete_course" confirm="Delete this draft and its lessons?"/>
+    </header>
+    <group title="Course" cols="2">
+      <field name="title" label="Title" colspan="2" required="true"/>
+      <field name="summary" label="One line about it" colspan="2"/>
+      <field name="description" label="Description (Markdown)" fieldType="text" colspan="2"/>
+      <field name="image" label="Picture" fieldType="image"/>
+      <field name="intro_video" label="Introduction video (web address)"/>
+      <field name="category" label="Category" fieldType="link" source="list_categories" optionLabel="name" entity="categories"/>
+      <field name="tags" label="Tags"/>
+    </group>
+    <group title="How it is taken" cols="2">
+      <field name="self_paced" label="Anyone can enrol on their own" fieldType="boolean"/>
+      <field name="enforce_order" label="Lessons open one after the other" fieldType="boolean"/>
+      <field name="prevent_skipping" label="A video counts only when it was played through" fieldType="boolean"/>
+      <field name="certificate" label="Certificate" fieldType="selection" options="off, completion, evaluation"/>
+      <field name="featured" label="Featured (moderators)" fieldType="boolean"/>
+    </group>
+    <group title="State" cols="1">
+      <field name="status" label="State" readonly="true"/>
+      <field name="review_note" label="Why it was sent back" readonly="true"/>
+    </group>
+  </view>
+</page>

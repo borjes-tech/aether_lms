@@ -1,0 +1,67 @@
+[plugin]
+name = "lms_assess"
+icon_path = "assets/logo.svg"
+label = "Quizzes"
+version = "0.1.3"
+description = "A bank of questions, quizzes with attempts, a timer and a pass mark, assignments handed in and graded, and a marking queue."
+long_description = """
+Assessments for the learning plugin. Authors keep a bank of questions for a course (one answer, several answers, a short
+answer, an open answer), build a quiz for a lesson from them, and set the pass mark, the number of attempts, the time and the
+order. Learners take the quiz in a timed page that saves as they go; the server picks the questions, keeps the answer key to
+itself, scores the attempt and tells the lesson when it is passed. Open answers wait for an instructor. Assignments are handed
+in as text, a link or a file and passed or failed with a comment. Written in Rust. See docs/design.md.
+"""
+authors = [{ name = "Aether", email = "hello@aether.local" }]
+dependencies = ["lms"]
+capabilities = ["db::query", "db::mutate", "org::members", "plugins::call", "events::emit", "notify::send", "scheduler::enqueue"]
+access_models = [
+  { name = "lms_question", permissions = ["read", "write"] },
+  { name = "lms_quiz", permissions = ["read", "write"] },
+  { name = "lms_quiz_question", permissions = ["read", "write"] },
+  { name = "lms_attempt", permissions = ["read", "write"] },
+  { name = "lms_answer", permissions = ["read", "write"] },
+  { name = "lms_assignment", permissions = ["read", "write"] },
+  { name = "lms_submission", permissions = ["read", "write"] },
+  { name = "lms_violation", permissions = ["read", "write"] },
+]
+is_builtin = false
+wasm_file = "out/plugin.wasm"
+
+[media_guard]
+function = "can_read_media"
+
+[docs]
+dir = "docs"
+visibility = "authenticated"
+
+[[events]]
+name = "attempt_submitted"
+
+[[events]]
+name = "attempt_graded"
+
+[[events]]
+name = "assignment_submitted"
+
+[[events]]
+name = "assignment_graded"
+
+[[schedule]]
+name = "attempt-sweep"
+title = "Close attempts whose time ran out"
+description = "Scores the attempts that were left open past their time, with the answers saved so far."
+function = "attempt_sweep"
+cron = "*/10 * * * *"
+
+[app]
+label = "Quizzes"
+icon = "list-checks"
+route = "/assess"
+description = "Questions, quizzes, assignments and marking"
+
+[plugin.api]
+version = "0.1"
+
+[plugin.meta]
+kind = "addon"
+workspace = "lms"

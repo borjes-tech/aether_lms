@@ -1,0 +1,8 @@
+<page route="/learning/categories/new" title="New category" menu="false" icon="plus" roles="lms_moderator,lms_admin">
+  <view type="form" function="create_category" submit="Add" success="Added" redirect="/learning/categories">
+    <group title="Category" cols="2">
+      <field name="name" label="Name" required="true"/>
+      <field name="position" label="Order" fieldType="integer"/>
+    </group>
+  </view>
+</page>
